@@ -299,7 +299,7 @@ final class SwitcherController: NSWindowController, NSWindowDelegate, NSTableVie
         for info in filtered {
             let badge = BadgeView(info: info, avatar: model.settings.avatars[info.projectKey], showAvatar: model.settings.showAvatars, tiny: tiny)
             let measured = info.localizedProject.size(withAttributes: [.font: NSFont.systemFont(ofSize: 12, weight: .medium)]).width
-            let itemWidth = tiny || !horizontal ? width : min(260, max(95, measured + (model.settings.showAvatars ? 65 : 38)))
+            let itemWidth = tiny || !horizontal ? width : min(260, max(95, measured + (model.settings.showAvatars ? 82 : 54)))
             badge.frame = NSRect(x: horizontal ? offset : 0, y: horizontal ? 0 : offset, width: itemWidth, height: height)
             badge.selected = selected == info.id
             badge.onSelect = { [weak self] in self?.select(info.id) }

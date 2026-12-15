@@ -142,12 +142,14 @@ final class BadgeView: NSView {
         }
         if !tiny {
             let paragraph = NSMutableParagraphStyle(); paragraph.lineBreakMode = .byTruncatingTail
-            info.localizedProject.draw(in: NSRect(x: leading, y: (bounds.height - 17) / 2, width: max(0, bounds.width - leading - 24), height: 18), withAttributes: [.font: NSFont.systemFont(ofSize: 12, weight: .medium), .foregroundColor: textColor, .paragraphStyle: paragraph])
+            let textRight = pill.maxX - (info.needsAttention ? 29 : 12)
+            info.localizedProject.draw(in: NSRect(x: leading, y: (bounds.height - 17) / 2, width: max(0, textRight - leading), height: 18), withAttributes: [.font: NSFont.systemFont(ofSize: 12, weight: .medium), .foregroundColor: textColor, .paragraphStyle: paragraph])
         }
         if info.needsAttention {
             let color: NSColor = info.manuallyMarked || info.attention.kind == .question ? .systemBlue : .systemYellow
-            let dot = NSRect(x: bounds.width - 13, y: tiny ? bounds.height - 14 : (bounds.height - 8) / 2, width: 8, height: 8)
-            NSColor.windowBackgroundColor.setFill(); NSBezierPath(ovalIn: dot.insetBy(dx: -2, dy: -2)).fill()
+            let dot = NSRect(x: pill.maxX - (tiny ? 13 : 19), y: tiny ? pill.maxY - 13 : pill.midY - 4, width: 8, height: 8)
+            (selected ? NSColor.white : color.withAlphaComponent(0.16)).setFill()
+            NSBezierPath(ovalIn: dot.insetBy(dx: -2, dy: -2)).fill()
             color.setFill(); NSBezierPath(ovalIn: dot).fill()
         }
     }
