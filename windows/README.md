@@ -1,69 +1,42 @@
-# Окна VS Code — версия 21
+# VS Code Window Switcher for Windows
 
-Утилита показывает открытые окна VS Code и позволяет быстро переходить между ними.
+A native Windows utility for finding and switching between open VS Code windows.
 
-## Как читать список
+## Build and run
 
-- **Заголовок:** название папки проекта, например `Aurora` или `Atlas`.
-- **Подзаголовок:** название открытой вкладки, затем дополнительные сведения и подключение, например `TASK-001 из ROADMAP.md · SSH: example-host`.
-- Если вкладка не открыта, под названием папки показано `Нет открытой вкладки`.
+Build with the .NET 8 SDK:
 
-Текст `Visual Studio Code` в строках не повторяется.
+```powershell
+dotnet publish windows/VsCodeWindowSwitcher/VsCodeWindowSwitcher.csproj -c Release -r win-x64 --self-contained false -o windows/dist
+.\windows\dist\VsCodeWindowSwitcher.exe
+```
 
-## Использование
+The published app requires .NET 8 Desktop Runtime on the target computer. The executable is unsigned.
 
-Запустите `VsCodeWindowSwitcher.exe`. Открывайте окно через **Ctrl+Alt+W**, панель задач или значок в трее. Найдите проект поиском, выберите строку стрелками и нажмите **Enter**. Щелчок по строке тоже переключает на соответствующее окно.
+Open the switcher with **Ctrl+Alt+W**, from the taskbar, or from its tray icon. Find a project with search, select a row with the arrow keys, and press **Enter**. Clicking a row also switches to its window.
 
-Кнопка **«Поверх окон»** закрепляет утилиту на экране. В настройках можно выбрать светлую, тёмную или системную тему, включить автозапуск и сбросить порядок проектов.
+Each row shows a project folder name and the active tab, followed by connection information when available. When no tab is open, the row says so beneath the project name.
 
-Порядок строк меняется перетаскиванием или сочетаниями **Ctrl+↑** и **Ctrl+↓** при пустом поиске. Во время перетаскивания видны переносимая строка и место вставки. Кнопки VS Code в панели задач Windows эта настройка не переставляет.
+## Panels and ordering
 
-Синяя точка показывает явный вопрос Claude Code или диалог подтверждения. Жёлтая точка показывает завершённый или непрочитанный ответ Claude Code. При необходимости синюю отметку можно поставить вручную через контекстное меню строки.
+The vertical compact panel is the default for new installations. You can switch to a full list or a horizontal panel in the settings. In the horizontal panel, use the mouse wheel or scrollbar to browse projects and the arrow keys to select one. Enter switches to the selected window.
 
-**Esc** и кнопка закрытия скрывают окно в трей. Для полного выхода выберите **«Выход»** в меню значка трея.
+Drag project rows or badges to reorder them, or use **Ctrl+↑/↓** when search is empty. This order applies inside the switcher and does not change VS Code's taskbar buttons.
 
-Для запуска на другом компьютере потребуется .NET 8 Desktop Runtime. Утилита не подписана цифровой подписью.
+The horizontal panel can become a title-free strip. Drag the left handle to move it and either edge to resize it. Its context menu can lock its position, restore the header, open settings, or hide it. Position and width are saved per monitor and restored to an available screen if a monitor is disconnected. At the minimum width of 68 pixels, the strip shows one project icon at a time; the mouse wheel moves between projects.
 
-## Мини-панель
-Новые установки по умолчанию открываются в вертикальном компактном виде. Сохранённый выбор режима сохраняется.
-Кнопка сворачивания в верхней части окна показывает компактные бейджи проектов. В настройках можно выбрать вертикальный или горизонтальный формат. Горизонтальный формат размещает проекты в одну строку и уменьшает высоту окна. Если проекты не помещаются, прокручивайте ряд колесом мыши или полосой прокрутки. Стрелки влево и вправо выбирают проект, Enter открывает его окно. Бейджи можно перетаскивать для изменения порядка. Кнопка разворачивания возвращает полный список и прежний размер окна. Выбранный проект выделен, а цветная точка показывает состояние Claude Code. Формат сохраняется между запусками.
+## Project icons and attention
 
-## Лента без заголовка
-В горизонтальной мини-панели нажмите кнопку с двумя горизонтальными линиями слева от шестерёнки. Останется только строка проектов без заголовка окна и кнопок. Ширину меняйте перетаскиванием левого или правого края. За точки слева можно переместить ленту в нужное место экрана.
+Projects use a folder icon by default. Use the pencil next to **Projects** and the row's **⋯** menu to choose one emoji, two letters, or restore the folder icon. The choice is saved for both full and compact views. Compact-view avatars can also be turned off in settings.
 
-Щёлкните правой кнопкой по ленте и выберите **«Закрепить здесь»**. Положение и ширина сохранятся для выбранного монитора; перемещение и изменение ширины будут заблокированы, а окно останется поверх остальных. Через то же меню можно разблокировать положение, вернуть заголовок и кнопки, открыть настройки или скрыть ленту в трей. При отключении монитора сохранённое положение переносится в пределы доступного экрана.
+A blue dot marks an explicit Claude Code question or confirmation; a yellow dot marks a completed or unread response. Blue takes priority when both are present. You can add or remove a manual mark from the row's context menu. Automatic detection checks the accessible interface periodically and depends on the extension's UI and availability.
 
+## Tray and settings
 
-## Значки проектов
-По умолчанию каждый проект отображается с аватаром папки. Нажмите карандаш рядом с заголовком «Проекты» — у строк появится кнопка «⋯». В её меню можно задать один смайл, две буквы или вернуть значок папки. Выбор сохраняется для каждого проекта и действует в обычном и узком режимах. Повторное нажатие на карандаш завершает настройку.
+Left-click the tray icon to open the current project list. Click a project to switch to it; when several windows belong to the same project, their tab names help distinguish them. Double-click opens the main window, and right-click opens the settings and exit menu.
 
+Escape and the close button hide the app in the tray. Choose **Exit** from the tray menu to quit. Settings include always-on-top, launch at sign-in, system/light/dark themes, compact-panel layout, avatar visibility, and a reset for project order.
 
-## Меню проектов в трее
-Левый щелчок по значку открывает список текущих окон VS Code в сохранённом порядке. Щелчок по проекту сразу переключает на его окно. Если у проекта открыто несколько окон, после названия папки показана вкладка, чтобы различить их. Двойной щелчок открывает основное окно утилиты, а правый — меню настроек и выхода.
+## Language
 
-
-## Исправление версии 13
-При выборе смайла или двух букв редактор теперь открывается после закрытия меню проекта. Ошибка "Cannot access a disposed object" устранена.
-
-
-## Исправление версии 14
-В узком режиме смайлы и двухбуквенные значки подбираются по размеру круга аватара и не выходят за его границы.
-
-
-## Выбор вида в мини-режиме
-В настройках по шестерёнке есть переключатель "Аватары в мини-виде". Если он выключен, бейдж содержит только название проекта. Выбор сохраняется между запусками.
-
-
-## Отметка запросов ответа
-Окно VS Code с явным запросом ответа отмечается синей точкой справа от строки. Обычный ответ Claude Code, закончивший генерацию или отмеченный как непрочитанный, получает жёлтую точку. Синий имеет приоритет, если одновременно есть вопрос или подтверждение. В мини-виде точка находится справа от бейджа. Утилита распознаёт запросы Claude Code с пронумерованными кнопками подтверждения и вопросы с кнопкой "Submit answers", даже когда она пока недоступна. Обычные диалоги подтверждения также отмечаются. Проверка выполняется примерно каждые две секунды, в том числе когда утилита скрыта в трее. Жёлтая отметка снимается после перехода к этому окну или когда Claude Code сообщает, что ответ прочитан.
-
-
-
-## Минимальная ширина ленты
-Ленту можно сузить до 68 пикселей. В этом размере показывается один значок проекта; при выключенных аватарах — первые две буквы названия. Имя целиком видно при наведении. Колесо мыши переключает проекты по одному, цветная точка остаётся видимой. За левую часть можно перемещать ленту, а за правый край — менять ширину.
-
-
-
-## Язык интерфейса
-
-В настройках можно выбрать системный язык Windows или язык из списка. Выбор сохраняется и применяется после перезапуска приложения. Переводы входят в сборку; интернет для работы не нужен. Для приложения доступны 41 язык и системный выбор. Переводы не проходили независимую вычитку носителями.
+Choose the Windows system language or one of 41 supported languages in Settings. The selection is saved and takes effect after restarting the app. Translations are bundled and work offline.

@@ -44,7 +44,7 @@ final class AppModel {
         AppLanguage.current = settings.language
         if demo {
             trusted = !permissionPreview
-            windows = ["README.md — Aurora [SSH: example-host]", "App.swift — Atlas", "ROADMAP.md — Lantern", L("Нет открытой вкладки") + " — Meadow"].map {
+            windows = ["README.md — Aurora [SSH: staging-server]", "App.swift — Atlas", "ROADMAP.md — Lantern", L("Нет открытой вкладки") + " — Meadow"].map {
                 WindowInfo(pid: 0, bundleID: "demo", rawTitle: $0)
             }
             windows[0].attention.apply(AttentionObservation(quality: .complete, prompt: true))
@@ -52,7 +52,7 @@ final class AppModel {
             if permissionPreview { windows = []; status = ""; onChange?(); return }
             settings.avatars[windows[0].projectKey] = "🚀"
             settings.avatars[windows[1].projectKey] = "VS"
-            status = L("Предпросмотр · демонстрационные данные")
+            status = "\(settings.hotKeyLabel) — \(L("открыть")) · Enter — \(L("перейти")) · Esc — \(L("скрыть"))"
             onChange?(); return
         }
         configureHotKey()

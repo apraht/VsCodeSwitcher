@@ -1,10 +1,10 @@
-# VS Code Switcher для macOS
+# VS Code Switcher for macOS
 
-Нативное приложение на Swift 6 и AppKit для переключения между окнами VS Code, VS Code Insiders и VSCodium. Основано на сценариях Windows-референса VsCodeWindowSwitcher v21.
+A native Swift and AppKit app for switching between windows of VS Code, VS Code Insiders, and VSCodium. The macOS implementation follows the workflows of the Windows version.
 
-## Сборка и запуск
+## Build and run
 
-Требования: macOS 13 или новее, Xcode с поддержкой Swift 6. Внешних зависимостей нет. Приложение собирается для архитектуры текущего Mac.
+Requires macOS 13 or later and Xcode with Swift 6 support. There are no external dependencies; the app is built for the current Mac's architecture.
 
 ```sh
 make test
@@ -12,72 +12,62 @@ make build
 open "dist/VS Code Switcher.app"
 ```
 
-Скрипты используют установленный `/Applications/Xcode.app` только для своего процесса. Системная настройка `xcode-select` не меняется. Другую установку можно передать через `DEVELOPER_DIR`.
+The scripts use `/Applications/Xcode.app` for their own process without changing the system-wide `xcode-select` setting. Set `DEVELOPER_DIR` to use a different Xcode installation.
 
-При первом запуске откройте системные настройки кнопкой в окне приложения, перетащите значок **VS Code Switcher** в список «Универсальный доступ» и включите доступ. Вместо перетаскивания можно нажать «+» в системном списке и выбрать приложение из папки «Программы». Если запись уже включена, но доступ не работает после обновления, удалите старую запись кнопкой «−» и добавьте приложение заново. Разрешение требуется для получения и активации чужих окон; запись экрана не нужна.
+On first launch, use the button in the app to open System Settings. Drag the **VS Code Switcher** icon into the Accessibility list and enable access. You can also click **+** and choose the app from Applications. If an existing entry is enabled but access stops working after an update, remove that entry with **−** and add the app again. Accessibility permission is needed to discover and activate windows; screen recording permission is not required.
 
-Для постоянного использования переместите `.app` в `/Applications` до выдачи разрешения и включения автозапуска. После изменения подписи локальной сборки macOS может потребовать повторную выдачу доступа.
+For ongoing use, move the `.app` to `/Applications` before granting permission or enabling launch at login. macOS may ask you to grant access again when the signature of a local build changes.
 
-## Возможности
+## Features
 
-- Полный список: проект, активная вкладка, удалённое подключение, поиск.
-- Переход кликом или Enter, навигация стрелками, Escape скрывает панель.
-- Глобальная клавиша по умолчанию **⌃⌥W**. Изменяется в настройках; требуется сочетание как минимум двух из Control, Option, Command.
-- Перетаскивание проектов; **⌘⌥↑/↓** меняет порядок при пустом поиске. Порядок относится к проектам; окна одного проекта остаются отдельными строками.
-- Вертикальная мини-панель выбрана по умолчанию; доступны горизонтальная панель, полный список и безрамочная лента шириной от 68 pt. Сохранённый ранее выбор сохраняется.
-- Прокрутка горизонтальных бейджей колесом/трекпадом. В минимальной ленте — по одному проекту.
-- Лента перемещается за левую рукоятку, ширина меняется за правую. Контекстное меню позволяет закрепить положение, вернуть заголовок, открыть настройки или скрыть ленту.
-- Положение и размеры каждого режима сохраняются относительно монитора; при его отключении панель возвращается на доступный экран.
-- Поверх окон, сохранение панели после переключения, отображение на всех Spaces.
-- Системная, светлая и тёмная темы, emoji и буквенные аватары, отключение аватаров в мини-виде.
-- Меню проектов в строке macOS, автозапуск через `SMAppService`.
-- Синие отметки вопросов/подтверждений и жёлтые отметки завершения/непрочитанного ответа. Есть ручная отметка, счётчик и фильтр.
+- Search a full list of projects, active tabs, and remote connections.
+- Switch with a click or Enter, navigate with the arrow keys, and hide the panel with Escape.
+- Open the switcher with **⌃⌥W** by default. The shortcut is configurable and requires at least two of Control, Option, and Command.
+- Reorder projects by dragging or with **⌘⌥↑/↓** when search is empty. Multiple windows belonging to one project remain separate rows.
+- Use the vertical panel by default, a horizontal panel, the full list, or a title-free strip as narrow as 68 pt. Your chosen mode is saved.
+- Scroll horizontal badges with a mouse wheel or trackpad. The narrowest strip displays one project at a time.
+- Move the strip with its left handle and resize it with the right handle. Its context menu can lock the position, restore the header, open settings, or hide the strip.
+- Restore each mode's size and position relative to its display. If the display is disconnected, the panel returns to an available screen.
+- Keep the panel above other windows, leave it open after switching, or show it on all Spaces.
+- Choose the system, light, or dark theme; use emoji or letter avatars; and hide avatars in compact views.
+- Open projects from the macOS menu bar and enable launch at login through `SMAppService`.
+- See blue indicators for questions or confirmations and yellow indicators for completed or unread responses. Manual marking, a counter, and a filter are available.
 
-Кнопка закрытия и Escape скрывают приложение. Полный выход — через меню в строке macOS или ⌘Q при активном приложении.
+The close button and Escape hide the app. To quit, use the menu-bar menu or press ⌘Q while the app is active.
 
-## Границы автоматического распознавания
+## How automatic detection works
 
-Названия проектов извлекаются из заголовков. Поддержаны стандартные разделители macOS и Windows, суффиксы редакторов и метки SSH, WSL, Dev Container, Codespaces. Пользовательский `window.title` может содержать недостаточно данных или иметь неоднозначный порядок. Исходный заголовок доступен в подсказке.
+Project names are extracted from window titles. The parser supports standard macOS and Windows separators, editor suffixes, and SSH, WSL, Dev Container, and Codespaces labels. A custom `window.title` can omit information or use an ambiguous order. The original title is available in the tooltip.
 
-Идентификатор живого окна не зависит от заголовка. Ключ сохранённых настроек проекта состоит из редактора, имени проекта и удалённой метки. Два разных каталога с одинаковым отображаемым именем на одном хосте могут разделять аватар и порядок: полного пути workspace в стандартном заголовке нет. Список при этом содержит оба окна.
+A live window's identity does not depend on its title. Saved project preferences use the editor, project name, and remote label as a key. Two directories with the same displayed name on the same host can share their avatar and order because the standard title does not contain the full workspace path; both windows still appear in the list.
 
-Распознавание Claude Code — эвристика поверх Accessibility, а не интеграция с внутренним API Claude. Поддержка зависит от версии и локализации расширения, видимости его панели и доступности дерева Electron. Недоступный/неполный обход не считается завершением генерации. Состояние проверки видно в меню проекта. Ручная отметка работает независимо от распознавания. Терминальный Claude Code не заявлен как поддерживаемый источник автоматических состояний.
+Claude Code detection uses Accessibility heuristics rather than Claude's internal API. It depends on the extension version and language, panel visibility, and the availability of Electron's accessibility tree. An unavailable or incomplete scan is not treated as a completed response. The project menu shows scan status, and manual marking works independently. Terminal-based Claude Code is not a supported source for automatic state detection.
 
-Доступность панели поверх полноэкранных приложений и активация окна на другом Space зависят от поведения macOS. Приложение проверяет результат переключения и показывает сообщение, если фокус не подтверждён.
+Whether the panel appears above full-screen apps and whether a window can be activated on another Space depend on macOS. The app checks the result and reports when focus cannot be confirmed.
 
-## Хранение и приватность
+## Storage and privacy
 
-Настройки находятся в `~/Library/Application Support/VSCodeSwitcher/settings.json`. Запись атомарная. Повреждённый файл не перезаписывается: приложение сообщает об ошибке. Для восстановления можно сохранить его копию и убрать исходный файл при закрытом приложении.
+Settings are stored in `~/Library/Application Support/VSCodeSwitcher/settings.json` using atomic writes. A damaged settings file is preserved and reported instead of being overwritten. To recover, keep a copy and remove the original while the app is closed.
 
-Приложение не отправляет данные по сети, не сохраняет содержимое чатов или редактора и не меняет настройки VS Code. Для дерева Electron используется документированный атрибут `AXManualAccessibility`. Временные AX-объекты и состояния окон хранятся только в памяти; ручные отметки относятся к текущим окнам.
+The app sends no data over the network, stores no chat or editor contents, and does not change VS Code settings. It uses Electron's documented `AXManualAccessibility` attribute. Temporary accessibility objects and window states stay in memory; manual marks apply to the current windows.
 
-## Разработка и проверка
+## Development
 
-- `Sources/SwitcherCore` — парсер, состояния внимания, порядок и настройки; не зависит от AppKit.
-- `Sources/SwitcherApp` — AppKit UI, Accessibility, горячая клавиша и жизненный цикл.
-- `Tests/SwitcherCoreTests` — разбор заголовков, переходы состояний, сохранение, группировка и геометрия.
-- `docs/VALIDATION.md` — ручная матрица проверки и фактически выполненные проверки.
+- `Sources/SwitcherCore`: title parsing, attention state, ordering, and settings, independent of AppKit.
+- `Sources/SwitcherApp`: AppKit UI, Accessibility, shortcuts, and app lifecycle.
+- `Tests/SwitcherCoreTests`: title parsing, state transitions, persistence, grouping, and geometry.
+- [Validation](docs/VALIDATION.md): manual test matrix and completed checks.
 
-Демонстрационный режим использует явно обозначенные тестовые проекты, не сохраняет настройки, не регистрирует горячую клавишу и не управляет окнами редактора:
+For an isolated integration check, `bash Scripts/open-test-windows.sh` opens Alpha and Beta using a separate VS Code profile under `.build/live-fixtures` with extensions disabled. The main editor profile is not changed. Close those windows after checking.
 
-```sh
-"dist/VS Code Switcher.app/Contents/MacOS/VSCodeSwitcher" --demo
-"dist/VS Code Switcher.app/Contents/MacOS/VSCodeSwitcher" --demo --mode strip
-"dist/VS Code Switcher.app/Contents/MacOS/VSCodeSwitcher" --demo --snapshot /tmp/switcher.png
-```
+## Distribution
 
-`--snapshot` сохраняет изображение собственного интерфейса и завершает процесс. Дополнительные параметры: `--mode vertical|horizontal|strip|full`, `--theme system|light|dark`, `--tiny` для узкой ленты, `--settings` для окна настроек. Демонстрационный режим не подтверждает работу с реальными окнами.
+Local builds receive an ad-hoc signature. For distribution, run `SIGNING_IDENTITY="Developer ID Application: …" make build`, then notarize and staple the app using your Apple credentials. Secrets and certificates are not included in the project. App Sandbox is disabled because the utility controls other applications' windows with Accessibility permission.
 
-Для ручной интеграционной проверки `bash Scripts/open-test-windows.sh` открывает Alpha и Beta в отдельном профиле VS Code внутри `.build/live-fixtures`, с отключёнными расширениями. Основной профиль редактора не меняется. После проверки закройте эти тестовые окна.
+## Platform documentation
 
-## Распространение
-
-Локальная сборка получает ad-hoc подпись. Для распространения передайте `SIGNING_IDENTITY="Developer ID Application: …" make build`, затем выполните notarization и stapling своими учётными данными Apple. Секреты и сертификаты в проект не включаются. App Sandbox не включён: утилита управляет окнами других приложений через разрешение Accessibility.
-
-## Документация платформы
-
-- [AXObserver и уведомления](https://developer.apple.com/documentation/applicationservices/1462089-axobserveraddnotification)
-- [Таймауты Accessibility](https://developer.apple.com/documentation/applicationservices/1459345-axuielementsetmessagingtimeout)
-- [Активация приложений](https://developer.apple.com/documentation/appkit/nsrunningapplication/activate(from:options:))
-- [Accessibility в Electron](https://www.electronjs.org/docs/latest/tutorial/accessibility)
-- [Автозапуск через SMAppService](https://developer.apple.com/documentation/servicemanagement/smappservice)
+- [AXObserver and notifications](https://developer.apple.com/documentation/applicationservices/1462089-axobserveraddnotification)
+- [Accessibility timeouts](https://developer.apple.com/documentation/applicationservices/1459345-axuielementsetmessagingtimeout)
+- [Application activation](https://developer.apple.com/documentation/appkit/nsrunningapplication/activate(from:options:))
+- [Accessibility in Electron](https://www.electronjs.org/docs/latest/tutorial/accessibility)
+- [Launch at login with SMAppService](https://developer.apple.com/documentation/servicemanagement/smappservice)

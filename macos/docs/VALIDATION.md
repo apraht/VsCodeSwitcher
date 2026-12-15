@@ -1,43 +1,43 @@
-# Проверка VS Code Switcher
+# VS Code Switcher validation
 
-## Автоматические проверки
+## Automated checks
 
-Команда: `make test`. Проверки покрывают стандартные macOS/Windows-заголовки, удалённые подключения, профиль, пустое окно, приоритет вопросов, подавление повторного непрочитанного состояния после перехода, неполные AX-наблюдения, закрытие диалога, сохранение настроек, новые поля старых настроек, повреждённый файл, окна одного проекта и перенос геометрии на доступный экран.
+Run `make test`. The tests cover standard macOS and Windows window titles, remote connections, profiles, empty windows, question priority, suppression of repeated unread states after switching, partial Accessibility observations, closing dialogs, settings persistence, defaults for older settings, damaged files, multiple windows for one project, and display geometry.
 
-## Ручная матрица
+## Manual test matrix
 
-| Область | Проверка |
+| Area | Checks |
 | --- | --- |
-| Разрешения | Отказ, выдача и отзыв Accessibility без падения; понятный экран без разрешения |
-| Обнаружение | 0, 1 и 20 окон; открыть/закрыть окно; перезапустить VS Code; Insiders и VSCodium |
-| Активация | Два окна одного процесса; свёрнутое окно; скрытое приложение; другой Space; fullscreen; Stage Manager |
-| Заголовки | Смена вкладки сохраняет выделение; SSH и контейнер; два одинаковых имени; пользовательский window.title |
-| Список | Поиск по трём полям; Enter/Esc/стрелки; перетаскивание; запрет перестановки при поиске |
-| Мини-панели | Вертикальная/горизонтальная; сохранение выбора; скролл; перестановка; возврат к полному размеру |
-| Лента | 68 pt; подсказка; колёсико; перемещение слева; изменение ширины справа; блокировка; контекстное меню |
-| Мониторы | Retina/не-Retina; отключить внешний монитор; Dock и меню не перекрывают восстановленную панель |
-| Состояния | Claude generating → finished; unread → просмотр; вопрос; disabled Submit answers; sheet; скрытая панель; недоступное дерево |
-| Настройки | Все темы; emoji из нескольких Unicode scalars; буквенный аватар; повторный запуск; конфликт горячей клавиши |
-| Автозапуск | Включить/выключить, проверить системный статус, проверить после входа в систему |
-| Ресурсы | Нет циклического опроса без процессов редактора; AX-обход ограничен; сон/пробуждение; зависший редактор |
+| Permissions | Deny, grant, and revoke Accessibility without a crash; clear guidance while access is unavailable |
+| Discovery | 0, 1, and 20 windows; open or close a window; restart VS Code; Insiders and VSCodium |
+| Activation | Two windows from one process; a minimized window; a hidden app; another Space; full-screen mode; Stage Manager |
+| Titles | Changing tabs preserves selection; SSH and containers; duplicate names; custom `window.title` |
+| List | Search across three fields; Enter, Escape, and arrow keys; drag and drop; prevent reordering during search |
+| Compact panels | Vertical and horizontal modes; saved selection; scrolling; reordering; return to the full window size |
+| Strip | 68 pt width; tooltip; mouse wheel; left drag handle; right resize handle; lock; context menu |
+| Displays | Retina and non-Retina; disconnect an external monitor; restore the panel without overlapping the Dock or menu bar |
+| Attention states | Claude generating → finished; unread → viewed; question; disabled Submit answers; sheet; hidden panel; inaccessible tree |
+| Settings | All themes; multi-scalar emoji; letter avatars; relaunch; conflicting shortcut |
+| Launch at login | Enable and disable; check system status; verify after sign-in |
+| Resources | No busy polling without editor processes; bounded Accessibility traversal; sleep and wake; an unresponsive editor |
 
-## Выполнено 29 ноября 2026
+## Checks completed on November 29, 2026
 
-Среда: macOS 26.6, Apple Silicon, Xcode 27.2, VS Code 1.148.0. Наличие сценария в матрице выше не означает, что он уже проверен.
+Environment: macOS 26.6, Apple Silicon, Xcode 27.2, VS Code 1.148.0. Inclusion in the matrix above does not mean a scenario was tested.
 
-- 20 unit tests прошли без ошибок через `make test`.
-- Production-сборка `.app` выполнена через `make build`; `plutil -lint` и `codesign --verify --strict` прошли. Локальная подпись ad-hoc; Developer ID и notarization не выполнялись.
-- Проверены изображения полного списка, вертикальной и горизонтальной панели, обычной и минимальной ленты, настроек, светлой и тёмной темы. Устранены обрезание горизонтальных бейджей и недостаточный контраст значков папки в тёмной теме.
-- На установленной в `/Applications` сборке проверены экран отсутствия Accessibility-доступа, выдача доступа через системный интерфейс, обнаружение двух окон Alpha и Beta в отдельном тестовом профиле.
-- Подтверждены переходы Alpha → Beta → Alpha, поиск и Enter, глобальная клавиша ⌃⌥W, скрытие панели после выбора, восстановление свёрнутого Beta, переход кликом по бейджу из ленты.
-- Подтверждены ручная отметка и фильтр требующих внимания окон, переключение в ленту, сохранение режима и порядка после перезапуска, клавиатурная перестановка.
-- Проверен перенос бейджа мышью с изменением порядка на реальных окнах. Компактный режим использует обработку событий мыши с индикатором вставки; основной список использует native NSTableView drag and drop.
-- В демонстрационном режиме через UI проверены уменьшение ширины до 68 pt, прокрутка к следующему значку, закрепление и запрет изменения ширины закреплённой ленты.
-- Изменение темы через окно настроек проверено на работающем приложении; после проверки возвращена системная тема.
-- После проверки закрыты оба тестовых окна и тестовый экземпляр VS Code. В переключателе возвращены полный список, системная тема и пустой пользовательский порядок. Финальная сборка установлена в `/Applications/VS Code Switcher.app`, доступ Accessibility выдан; при отсутствии окон отображается штатное пустое состояние.
+- All 20 unit tests passed with `make test`.
+- A production `.app` was built with `make build`; `plutil -lint` and `codesign --verify --strict` passed. The local signature was ad hoc; Developer ID signing and notarization were not performed.
+- Images of the full list, vertical and horizontal panels, normal and minimum-width strips, settings, and light and dark themes were checked. Horizontal badge clipping and insufficient dark-theme folder-icon contrast were corrected.
+- The installed build in `/Applications` was checked without Accessibility permission, after granting permission through System Settings, and while discovering two windows named Alpha and Beta in an isolated profile.
+- Verified Alpha → Beta → Alpha switching, search and Enter, the global ⌃⌥W shortcut, hiding after selection, restoring a minimized Beta window, and switching by clicking a badge in the strip.
+- Verified manual attention marks and the attention filter, switching to the strip, persistence of mode and ordering after relaunch, and keyboard reordering.
+- Verified badge reordering by dragging between real windows. Compact mode uses mouse events and an insertion indicator; the full list uses native `NSTableView` drag and drop.
+- Checked minimum 68 pt width, scrolling to the next icon, locking, and preventing changes to a locked strip through the UI.
+- Verified theme changes in the settings window and restored the system theme afterward.
+- Closed both isolated VS Code windows after the checks. The switcher was returned to the full list, system theme, and an empty custom order. The final build was installed in `/Applications/VS Code Switcher.app` with Accessibility permission; the normal empty state was visible with no windows open.
 
-При локальных пересборках macOS сохранила Accessibility-разрешение для предыдущего cdhash. После подтверждения пользователя сброшена только запись `app.vscodeswitcher.mac` через `tccutil reset Accessibility app.vscodeswitcher.mac`, затем актуальная установленная сборка добавлена через Системные настройки. База TCC не редактировалась. Для стабильного распространения нужна постоянная Developer ID подпись.
+During local rebuilds, macOS retained Accessibility permission for the previous code hash. After user confirmation, only the `app.vscodeswitcher.mac` entry was reset with `tccutil reset Accessibility app.vscodeswitcher.mac`, and the current installed build was added through System Settings. The TCC database was not edited. Stable distribution requires a consistent Developer ID signature.
 
-## Не проверено на реальных конфигурациях
+## Configurations not verified
 
-Claude Code generating/unread/approval, SSH/контейнеры, Insiders/VSCodium, несколько физических мониторов, разные масштабы, полноэкранные Spaces/Stage Manager, фактический вход в систему с автозапуском, работа на macOS 13–15 и Intel. Для состояний Claude проверена логика классификации и переходов, но не UI конкретной версии расширения. Автоматическое распознавание остаётся best effort.
+Claude Code generating, unread, and approval states; SSH and containers; Insiders and VSCodium; multiple physical displays; mixed display scales; full-screen Spaces and Stage Manager; an actual sign-in with launch at login; macOS 13–15; and Intel Macs. Claude state-classification and transition logic was tested, but not against the UI of a specific extension version. Automatic detection remains best effort.
