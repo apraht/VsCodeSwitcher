@@ -1,0 +1,37 @@
+name: Build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: macos
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check translation coverage
+        run: python3 ../scripts/audit-localization.py --check
+      - name: Unit tests
+        run: make test
+      - name: Build app
+        run: make build
+      - name: Package
+        run: ditto -c -k --sequesterRsrc --keepParent "dist/VS Code Switcher.app" dist/VSCodeSwitcher.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VSCodeSwitcher-macOS
+          path: macos/dist/VSCodeSwitcher.zip
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build Windows app
+        run: dotnet publish windows/VsCodeWindowSwitcher/VsCodeWindowSwitcher.csproj -c Release -r win-x64 --self-contained false -o windows/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VSCodeSwitcher-Windows
+          path: windows/dist/

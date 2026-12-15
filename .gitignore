@@ -1,0 +1,17 @@
+# macOS / Swift
+.build/
+.swiftpm/
+dist/
+.DS_Store
+*.xcuserstate
+# Windows / .NET
+bin/
+obj/
+.vs/
+*.user
+# Local archives and experiments, not source files
+workspaces/
+
+# Original screenshots and unfinished translation drafts stay local
+windows/docs/*.png
+localization/

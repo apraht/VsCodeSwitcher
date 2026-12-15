@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>VsCodeWindowSwitcher</AssemblyName>
+    <RootNamespace>VsCodeWindowSwitcher</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../macos/Sources/SwitcherCore/Resources/Translations.json" LogicalName="Translations.json" />
+    <EmbeddedResource Include="../../macos/Sources/SwitcherCore/Resources/RequiredKeys.json" LogicalName="RequiredKeys.json" />
+    <EmbeddedResource Include="../../macos/Sources/SwitcherCore/Resources/ReviewRequired.json" LogicalName="ReviewRequired.json" />
+  </ItemGroup>
+</Project>
